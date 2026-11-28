@@ -4,13 +4,17 @@ const winningbutton = Math.floor(Math.random() * 100);
 const message = document.getElementById("message");
 const talk = new Audio("talk.wav");
 talk.volume = 0.25
+let typing;
 function typewriter(text, speed=40) {
     message.textContent="";
     let i=0;
-    const typing=setInterval(() => {
+    clearInterval(typing);
+    typing=setInterval(() => {
         message.textContent += text.charAt(i); //i used some ai round these parts since i didnt know how to make a typewriter writing effect... ive learned how to do it know tho :P
-        talk.currentTime=0;
-        talk.play()
+        if (text.charAt(i) != " ") {
+            talk.currentTime=0;
+            talk.play();
+        }
         i++;
 
         if (i >= text.length) {
@@ -22,10 +26,12 @@ function typewriter(text, speed=40) {
 const wrong = new Audio("wrong.mp3")
 const clicky = new Audio("click.mp3")
 const right = new Audio ("tada.mp3")
+const skip = document.getElementById("skip")
 const flashbang = new Audio("flashbang.mp3")
 const eas=new Audio("eas.mp3")
 const start = document.getElementById("start");
 let timeout = [];
+
 for (let i = 0; i < 100; i++) {
     const button = document.createElement("button");
     button.id = "button-" + i;
@@ -40,6 +46,7 @@ for (let i = 0; i < 100; i++) {
         clicky.currentTime=0;
         clicky.play();
         if (i === winningbutton) {
+            skip.style.display='none';
 
             right.currentTime=0;
             right.play();
@@ -49,6 +56,7 @@ for (let i = 0; i < 100; i++) {
             document.getElementById("subtitle").style.display = "none";
             document.getElementById("yay").style.display="block";
         } else {
+            skip.style.display='none';
             wrong.currentTime=0;
             wrong.play()
             timeout.forEach(clearTimeout);
@@ -120,15 +128,29 @@ for (let i = 0; i < 100; i++) {
     grid.appendChild(button);
 }
 
+//start (pre button lcick)
+
+const intro3 = "pick a button, any button."
+
 start.addEventListener("click", () => {
+    skip.style.display='block';
     document.getElementById("main").style.display='none';
     document.getElementById("message").style.display='block';
     const intro = "You've been selected for a not so secret government mission. Aliens, Nukes, Tsunamis, Kanye West, you name it, they're ALL coming after you. But fret not! One of those buttons instantly saves humanity. I've got no idea how or why or which or when so dont even bother asking. Its your job to pick a button, and save us all. The fate of the human race, heck, life on earth is in YOUR hands.."
     const intro2 = "...Just so you know, if you pick the wrong button, you WILL be held criminally liable for all forthcoming damage caused by the other disasters, and WILL be promptly executed, tortured, and/or offered as a sacrifice. No pressure!"  
     typewriter(intro,60)
-    setTimeout(() => {typewriter(intro2, 60)}, 25500); 
+    timeout.push(setTimeout(() => {typewriter(intro2, 60)}, 25500)); 
+    timeout.push(setTimeout(() => {typewriter(intro3, 60)}, 40000));
     setTimeout(() => {buttonlock=false}, 25000+intro2.length*60)
     document.getElementById("title").style.display='block';
     document.getElementById("subtitle").style.display='block';
     grid.style.display='grid';
 });
+
+skip.addEventListener("click", () => {
+    timeout.forEach(clearTimeout);
+    timeout=[];
+    clearInterval(typing);
+    typewriter(intro3, 60);
+    buttonlock = false;
+})

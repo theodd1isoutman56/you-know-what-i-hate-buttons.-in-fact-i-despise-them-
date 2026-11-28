@@ -134,4 +134,25 @@ h1 {
     border: none;
     padding: 5px 23px;
     font-size: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#start:hover {
+    color: rgb(233, 71, 59);
+    background: white;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+    padding: 5px 23px;
+    font-size: 20px;
+}
+
+#skip {
+    display: none
+    
+}
+
+#joever h1 {
+        -webkit-text-stroke: 1px black;
+    text-shadow: 4px 4px 2px black;
 }
