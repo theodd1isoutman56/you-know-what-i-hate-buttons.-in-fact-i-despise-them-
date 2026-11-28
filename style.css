@@ -51,8 +51,26 @@ h1 {
 
 #yay {
     display: none;
+    text-align: center;
+    
 }
 
+#yay h1 {
+    color: limegreen;
+    text-shadow: 3px 3px 0 black;
+    -webkit-text-stroke: 1px black;
+}
+
+#yay h2 {
+    color: gold;
+    text-shadow: 2px 2px 0 black;
+
+}
+
+#yay ul {
+    display: inline-block;
+    text-align:left;
+}
 /* for the flashbang, ineeded to use ai to help me a bit, since i dont know how to use keyframe and animations and stuff. i also did a bit of my own research to i know how to approach animations better next time!!! :P */
 
 #flash {
