@@ -41,6 +41,9 @@ const skip = document.getElementById("skip")
 const flashbang = new Audio("flashbang.mp3")
 const eas=new Audio("eas.mp3")
 const start = document.getElementById("start");
+const restart = document.getElementById("restart")
+
+
 let timeout = [];
 
 for (let i = 0; i < 100; i++) {
@@ -48,6 +51,9 @@ for (let i = 0; i < 100; i++) {
     button.id = "button-" + i;
 
     if (i==winningbutton) {
+        timeout.forEach(clearTimeout);
+        timeout=[];
+        clearInterval(typing);
         button.style.background = 'green';
     }
 
@@ -67,13 +73,17 @@ for (let i = 0; i < 100; i++) {
             document.getElementById("subtitle").style.display = "none";
             document.getElementById("yay").style.display="block";
             selection.pause();
+            briefing.pause();
+            selection.pause();
             win.currentTime=0;
             win.play();
         } else {
             skip.style.display='none';
             selection.pause();
             wrong.currentTime=0;
-            wrong.play()
+            briefing.pause();
+            selection.pause();
+            wrong.play();
             timeout.forEach(clearTimeout);
             timeout=[];
 
@@ -110,6 +120,8 @@ for (let i = 0; i < 100; i++) {
 
 
             timeout.push(setTimeout(() => {
+                selection.pause();
+                briefing.pause();
                 eas.currentTime=0;
                 eas.play()
                 let easy=1;
@@ -158,7 +170,7 @@ start.addEventListener("click", () => {
     typewriter(intro,60)
     timeout.push(setTimeout(() => {typewriter(intro2, 60)}, 25500)); 
     timeout.push(setTimeout(() => {typewriter(intro3, 60)}, 40000));
-    setTimeout(() => {buttonlock=false, briefing.pause(), selection.currentTime=0, selection.play();}, 25500+intro2.length*60)
+    timeout.push(setTimeout(() => {buttonlock=false, briefing.pause(), selection.currentTime=0, selection.play();}, 25500+intro2.length*60));
     document.getElementById("title").style.display='block';
     document.getElementById("subtitle").style.display='block';
     grid.style.display='grid';
@@ -173,4 +185,9 @@ skip.addEventListener("click", () => {
     briefing.pause();
     selection.currentTime=0;
     selection.play()
+})
+
+
+restart.addEventListener("click", () => {
+    location.reload();
 })
