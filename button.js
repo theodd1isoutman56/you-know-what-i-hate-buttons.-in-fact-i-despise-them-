@@ -54,6 +54,7 @@ for (let i = 0; i < 100; i++) {
         timeout.forEach(clearTimeout);
         timeout=[];
         clearInterval(typing);
+        button.style.setProperty("background", "green", "important");
     }
 
     button.addEventListener("click", () => {
