@@ -3,6 +3,17 @@ const grid = document.getElementById("buttongrid")
 const winningbutton = Math.floor(Math.random() * 100);
 const message = document.getElementById("message");
 const talk = new Audio("talk.wav");
+
+const briefing = new Audio("Investigations.mp3");
+briefing.loop = true;
+briefing.volume=0.25;
+const selection = new Audio("Sneaky Adventure.mp3");
+selection.loop = true;
+selection.volume=0.25;
+const win = new Audio("Who Likes to Party.mp3");
+win.volume=0.25;
+win.loop = true;
+
 talk.volume = 0.25
 let typing;
 function typewriter(text, speed=40) {
@@ -55,8 +66,12 @@ for (let i = 0; i < 100; i++) {
             document.getElementById("title").style.display = "none";
             document.getElementById("subtitle").style.display = "none";
             document.getElementById("yay").style.display="block";
+            selection.pause();
+            win.currentTime=0;
+            win.play();
         } else {
             skip.style.display='none';
+            selection.pause();
             wrong.currentTime=0;
             wrong.play()
             timeout.forEach(clearTimeout);
@@ -133,6 +148,8 @@ for (let i = 0; i < 100; i++) {
 const intro3 = "pick a button, any button."
 
 start.addEventListener("click", () => {
+    briefing.currentTime=0;
+    briefing.play();
     skip.style.display='block';
     document.getElementById("main").style.display='none';
     document.getElementById("message").style.display='block';
@@ -141,7 +158,7 @@ start.addEventListener("click", () => {
     typewriter(intro,60)
     timeout.push(setTimeout(() => {typewriter(intro2, 60)}, 25500)); 
     timeout.push(setTimeout(() => {typewriter(intro3, 60)}, 40000));
-    setTimeout(() => {buttonlock=false}, 25000+intro2.length*60)
+    setTimeout(() => {buttonlock=false, briefing.pause(), selection.currentTime=0, selection.play();}, 25500+intro2.length*60)
     document.getElementById("title").style.display='block';
     document.getElementById("subtitle").style.display='block';
     grid.style.display='grid';
@@ -153,4 +170,7 @@ skip.addEventListener("click", () => {
     clearInterval(typing);
     typewriter(intro3, 60);
     buttonlock = false;
+    briefing.pause();
+    selection.currentTime=0;
+    selection.play()
 })
