@@ -188,7 +188,8 @@ skip.addEventListener("click", () => {
 
 
 document.querySelectorAll(".restart").forEach(button => {
-    button.addEventListener("click"), () => {
-        location.reload();  //i used some ai in this part since i didnt know how to make multiple restart buttons under the same class.
-    }
-})
+    button.addEventListener("click", () => {   //i used some ai in this part since i didnt know how to make multiple restart buttons under the same class.
+        location.reload();
+    });
+});
+
