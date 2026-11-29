@@ -1,5 +1,5 @@
 ----
-# (made for Hack Club Crescent - Week 6 - The Big Red Button Card
+# (made for Hack Club Crescent - Week 6 - The Big Red Button Card)
 # You know what I hate? Buttons. In fact, I despise them! 
 
 you might be asking yourself:
