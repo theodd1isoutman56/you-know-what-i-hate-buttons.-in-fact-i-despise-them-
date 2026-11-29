@@ -41,7 +41,6 @@ const skip = document.getElementById("skip")
 const flashbang = new Audio("flashbang.mp3")
 const eas=new Audio("eas.mp3")
 const start = document.getElementById("start");
-const restart = document.getElementById("restart")
 
 
 let timeout = [];
@@ -188,6 +187,8 @@ skip.addEventListener("click", () => {
 })
 
 
-restart.addEventListener("click", () => {
-    location.reload();
+document.querySelectorAll(".restart").forEach(button => {
+    button.addEventListener("click"), () => {
+        location.reload();  //i used some ai in this part since i didnt know how to make multiple restart buttons under the same class.
+    }
 })

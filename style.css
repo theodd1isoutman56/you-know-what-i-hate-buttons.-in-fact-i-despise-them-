@@ -5,7 +5,7 @@ body {
     min-height: 100vh;
     margin: 0;
     background: #658a96;
-    font: 20px Arial;
+    font: 20px 'Trebuchet MS', sans-serif;
 }
 
 #buttongrid {
@@ -49,6 +49,10 @@ h1 {
     display: none;
 }
 
+#joever h1 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
 #yay {
     display: none;
     text-align: center;
@@ -58,12 +62,14 @@ h1 {
 #yay h1 {
     color: limegreen;
     text-shadow: 3px 3px 0 black;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     -webkit-text-stroke: 1px black;
 }
 
 #yay h2 {
     color: gold;
     text-shadow: 2px 2px 0 black;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 
 }
 
@@ -101,9 +107,18 @@ h1 {
     text-align: center;
 }
 
+#title {
+    display: none;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+}
+
+#subtitle {
+    display: none;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+
 #message,
-#title,
-#subtitle,
 #buttongrid,
 #joever,
 #yay,
@@ -117,17 +132,20 @@ h1 {
 }
 
 #main h1 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     -webkit-text-stroke: 1px black;
     text-shadow: 4px 4px 2px black;
 }
 
 #main h2 {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     text-shadow: 2px 3px 2px black;
     -webkit-text-stroke: 1px black;
     color: white
 }
 
 #main h3 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
     font-style: italic;
     font-weight: bold;
 }
@@ -173,7 +191,7 @@ h1 {
     text-shadow: 4px 4px 2px black;
 }
 
-#restart {
+.restart {
     padding:7px 20px;
     font-size:20px;
     border:2px solid black;
@@ -182,7 +200,7 @@ h1 {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-#restart:hover {
+.restart:hover {
     padding:7px 20px;
     font-size:20px;
     border:2px solid black;
