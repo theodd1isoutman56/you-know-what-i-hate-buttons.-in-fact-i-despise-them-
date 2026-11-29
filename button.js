@@ -21,7 +21,7 @@ function typewriter(text, speed=40) {
     let i=0;
     clearInterval(typing);
     typing=setInterval(() => {
-        message.textContent += text.charAt(i); //i used some ai round these parts since i didnt know how to make a typewriter writing effect... ive learned how to do it know tho :P
+        message.textContent += text.charAt(i); //i used a bit of ai round these parts since i didnt know how to make a typewriter writing effect... ive learned how to do it know tho :P
         if (text.charAt(i) != " ") {
             talk.currentTime=0;
             talk.play();
@@ -41,6 +41,7 @@ const skip = document.getElementById("skip")
 const flashbang = new Audio("flashbang.mp3")
 const eas=new Audio("eas.mp3")
 const start = document.getElementById("start");
+const back = new Image("image.png")
 
 
 let timeout = [];
@@ -53,7 +54,6 @@ for (let i = 0; i < 100; i++) {
         timeout.forEach(clearTimeout);
         timeout=[];
         clearInterval(typing);
-        button.style.background = 'green';
     }
 
     button.addEventListener("click", () => {
